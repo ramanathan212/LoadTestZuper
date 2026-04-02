@@ -1,0 +1,7 @@
+target/
+results/
+.git/
+.context/
+.vscode/
+*.md
+.gitignore

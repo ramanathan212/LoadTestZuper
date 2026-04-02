@@ -1,0 +1,16 @@
+{
+  "atOnceUsers": 10,
+  "constantUsers": 5,
+  "constantDurationSeconds": 60,
+  "rampUsers": 50,
+  "rampDurationSeconds": 120,
+  "spikeBaseUsers": 5,
+  "spikeBaseDurationSeconds": 30,
+  "spikePeakUsers": 100,
+  "spikePeakDurationSeconds": 10,
+  "maxResponseTimeMs": 5000,
+  "successRatePercent": 95.0,
+  "pauseMinSeconds": 1,
+  "pauseMaxSeconds": 3,
+  "running": true
+}
