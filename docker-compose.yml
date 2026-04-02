@@ -1,0 +1,134 @@
+version: '3.8'
+
+services:
+  # Single load test runner
+  gatling-atonce:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardAtOnceSimulation
+      - VU=50
+      - MAX_RT=5000
+      - SUCCESS_PCT=95.0
+    volumes:
+      - ./results/atonce:/app/target/gatling
+    profiles:
+      - atonce
+
+  gatling-constant:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardConstantLoadSimulation
+      - CONSTANT_USERS=10
+      - DURATION_SEC=120
+      - RAMP_SEC=10
+      - MAX_RT=5000
+      - SUCCESS_PCT=95.0
+    volumes:
+      - ./results/constant:/app/target/gatling
+    profiles:
+      - constant
+
+  gatling-spike:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardSpikeSimulation
+      - SPIKE_USERS=100
+      - CYCLES=3
+      - MAX_RT=8000
+      - SUCCESS_PCT=90.0
+    volumes:
+      - ./results/spike:/app/target/gatling
+    profiles:
+      - spike
+
+  gatling-rampup:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardRampUpSimulation
+      - MAX_USERS=100
+      - DURATION_SEC=120
+      - MAX_RT=5000
+      - SUCCESS_PCT=95.0
+    volumes:
+      - ./results/rampup:/app/target/gatling
+    profiles:
+      - rampup
+
+  gatling-chaining:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardChainingSimulation
+      - VU=20
+      - DURATION_SEC=60
+      - MAX_RT=5000
+      - SUCCESS_PCT=95.0
+    volumes:
+      - ./results/chaining:/app/target/gatling
+    profiles:
+      - chaining
+
+  gatling-assertion:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardAssertionSimulation
+      - VU=20
+      - DURATION_SEC=120
+      - MAX_RT=5000
+      - SUCCESS_PCT=95.0
+    volumes:
+      - ./results/assertion:/app/target/gatling
+    profiles:
+      - assertion
+
+  # Distributed load: run multiple workers in parallel
+  gatling-worker-1:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardConstantLoadSimulation
+      - CONSTANT_USERS=25
+      - DURATION_SEC=180
+      - MAX_RT=5000
+      - SUCCESS_PCT=90.0
+    volumes:
+      - ./results/distributed/worker1:/app/target/gatling
+    profiles:
+      - distributed
+
+  gatling-worker-2:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardConstantLoadSimulation
+      - CONSTANT_USERS=25
+      - DURATION_SEC=180
+      - MAX_RT=5000
+      - SUCCESS_PCT=90.0
+    volumes:
+      - ./results/distributed/worker2:/app/target/gatling
+    profiles:
+      - distributed
+
+  gatling-worker-3:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardConstantLoadSimulation
+      - CONSTANT_USERS=25
+      - DURATION_SEC=180
+      - MAX_RT=5000
+      - SUCCESS_PCT=90.0
+    volumes:
+      - ./results/distributed/worker3:/app/target/gatling
+    profiles:
+      - distributed
+
+  gatling-worker-4:
+    build: .
+    environment:
+      - SIMULATION=example.DispatchBoardConstantLoadSimulation
+      - CONSTANT_USERS=25
+      - DURATION_SEC=180
+      - MAX_RT=5000
+      - SUCCESS_PCT=90.0
+    volumes:
+      - ./results/distributed/worker4:/app/target/gatling
+    profiles:
+      - distributed
