@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/ramanathan/Downloads/gatling-maven-plugin-demo-java-main/**)",
+      "Bash(./mvnw dependency:resolve)"
+    ]
+  }
+}
